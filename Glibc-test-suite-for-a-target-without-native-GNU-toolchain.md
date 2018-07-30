@@ -26,12 +26,13 @@ I guess SSHFS should work just fine but NFS is supposed to be more reliable here
 ##### On host
 1. Configure exports (in `/etc/exports`):
    ```
-   /home/username *(rw,all_squash,anonuid=username_uid,anongid=username_gid)
+   sudo echo "/home/$USERNAME *(rw,all_squash,anonid=`id -u`,anongid=`id -g`)" > /etc/exports
    ```
    Note `all_squash` and `anonuid`/`anongid` are required for mapping target's user to you user on host.
+
    Otherwise use of `no_root_squash` is very dangerous as target's root will be treated as a root on your host and it:
-      a) Might be really harmful
-      b) Target will generate files on host's filesystem owned by host's `root` user so if glibc's testsuite is executed by normal user test results won't be accessible for it. And idea to run testsuite by local `root` is very dangerous so please don't do that!
+      * Might be really harmful to your system
+      * Target will generate files on host's filesystem owned by host's `root` user so if glibc's testsuite is executed by normal user test results won't be accessible for it. And idea to run testsuite by local `root` is very dangerous so please don't do that!
 
 2. Start NFS server
    ```
