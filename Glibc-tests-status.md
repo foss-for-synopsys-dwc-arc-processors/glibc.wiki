@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+   * [Known failures](#known-failures)
+      * [posix/bug-ga2](#posixbug-ga2)
+      * [stdio-common/bug22](#stdio-commonbug22)
+      * [stdlib/tst-setcontext2](#stdlibtst-setcontext2)
+      * [string/tst-xbzero-opt](#stringtst-xbzero-opt)
+      * [sunrpc/bug20790](#sunrpcbug20790)
+      * [nptl/test-*-printers](#nptltest--printers)
+      * [posix/tst-getaddrinfo4](#posixtst-getaddrinfo4)
+
 # Known failures
 ## `posix/bug-ga2`
 
