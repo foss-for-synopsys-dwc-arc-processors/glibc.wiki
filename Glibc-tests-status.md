@@ -14,6 +14,11 @@ Table of Contents
       * [timezone/tst-tzset](#timezonetst-tzset)
       * [posix/globtest](#posixglobtest)
 
+
+# Failures to look at
+## `iconv/test-iconvconfig`
+## `localedata/sort-test`
+
 # Known failures
 ## `posix/bug-ga2`
 
