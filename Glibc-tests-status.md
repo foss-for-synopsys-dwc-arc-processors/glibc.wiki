@@ -1,4 +1,4 @@
-## posix/bug-ga2
+## `posix/bug-ga2`
 
 With Google DNS (`8.8.8.8` in `/etc/resolv.conf`) I see:
 ```
@@ -14,7 +14,7 @@ With Synopsys DNS (via my laptop 10.42.0.1) test immediately succeeds:
 # echo $?
 0
 ```
-## stdio-common/bug22
+## `stdio-common/bug22`
 
 Needs 2 Gb of memory for 1 user-space process which we cannot provide on HSDK w/o HIGHMEM/PAE40.
 
@@ -49,7 +49,7 @@ So I'd suggest to keep  `stdio-common/bug22` as a known FAIL for our current lim
 ## `stdlib/tst-setcontext2`, `string/tst-xbzero-opt`
 
 Failing due to missing implementation of `getcontext()`/`setcontext()`.
-Funny enough in 1 test they check for return value from `getcontext()` and return FAIL_UNSUPPORTED, see https://sourceware.org/git/?p=glibc.git;a=blob;f=stdlib/tst-makecontext-align.c#l224:
+Funny enough in 1 test they check for return value from `getcontext()` and return `FAIL_UNSUPPORTED`, see https://sourceware.org/git/?p=glibc.git;a=blob;f=stdlib/tst-makecontext-align.c#l224:
 ```
    if (getcontext (&ucp) != 0)
       FAIL_UNSUPPORTED ("getcontext");
