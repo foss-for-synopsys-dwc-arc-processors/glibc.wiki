@@ -12,6 +12,7 @@ Table of Contents
       * [posix/tst-getaddrinfo5](#posixtst-getaddrinfo5)
       * [io/ftwtest](#ioftwtest)
       * [timezone/tst-tzset](#timezonetst-tzset)
+      * [posix/globtest](#posixglobtest)
 
 # Known failures
 ## `posix/bug-ga2`
