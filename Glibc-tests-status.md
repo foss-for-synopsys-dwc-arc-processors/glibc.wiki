@@ -1,6 +1,7 @@
-Table of Contents
-=================
-
+   * [Table of Contents](#table-of-contents)
+   * [Failures to look at](#failures-to-look-at)
+      * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
+      * [localedata/sort-test](#localedatasort-test)
    * [Known failures](#known-failures)
       * [posix/bug-ga2](#posixbug-ga2)
       * [stdio-common/bug22](#stdio-commonbug22)
@@ -13,7 +14,6 @@ Table of Contents
       * [io/ftwtest](#ioftwtest)
       * [timezone/tst-tzset](#timezonetst-tzset)
       * [posix/globtest](#posixglobtest)
-
 
 # Failures to look at
 ## `iconv/test-iconvconfig`
