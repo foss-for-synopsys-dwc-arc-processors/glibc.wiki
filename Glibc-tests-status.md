@@ -1,3 +1,6 @@
+Table of Contents
+=================
+
    * [Failures to look at](#failures-to-look-at)
       * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
       * [localedata/sort-test](#localedatasort-test)
