@@ -172,5 +172,7 @@ And without timeout we run for 7 seconds total:
 real    0m 6.95s
 user    0m 4.97s
 sys     0m 1.99s
-Command exited with non-zero status 1
+
+# echo $?
+0
 ```
