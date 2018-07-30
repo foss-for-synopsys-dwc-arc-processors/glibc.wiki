@@ -9,6 +9,7 @@ Table of Contents
       * [sunrpc/bug20790](#sunrpcbug20790)
       * [nptl/test-*-printers](#nptltest--printers)
       * [posix/tst-getaddrinfo4](#posixtst-getaddrinfo4)
+      * [posix/tst-getaddrinfo5](#posixtst-getaddrinfo5)
       * [io/ftwtest](#ioftwtest)
       * [timezone/tst-tzset](#timezonetst-tzset)
 
