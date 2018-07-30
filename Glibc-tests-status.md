@@ -139,11 +139,11 @@ echo "nameserver 8.8.8.8" > /etc/resolv.conf
 ```
 
 ## `io/ftwtest`
-1. Requires execution by non-root, see [io/ftwtest-sh](https://sourceware.org/git/?p=glibc.git;a=blob;f=io/ftwtest-sh;h=822d4903f68632fe2b455f452adf0d3b0e727ad8;hb=HEAD#l35):
+Requires execution by non-root, see [io/ftwtest-sh](https://sourceware.org/git/?p=glibc.git;a=blob;f=io/ftwtest-sh;h=822d4903f68632fe2b455f452adf0d3b0e727ad8;hb=HEAD#l35):
    ```
-   # We cannot test this as root.
-   if test `id | sed "s/uid=\([0-9]*\).*/\1/"` = 0; then
-      exit 0
-   fi
-   ```
-   So it might not be that simple to get that done with existing test execution framework.
+# We cannot test this as root.
+if test `id | sed "s/uid=\([0-9]*\).*/\1/"` = 0; then
+   exit 0
+fi
+```
+So it might not be that simple to get that done with existing test execution framework.
