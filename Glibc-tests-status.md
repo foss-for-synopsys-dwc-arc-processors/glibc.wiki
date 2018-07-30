@@ -1,4 +1,4 @@
-#### posix/bug-ga2
+### posix/bug-ga2
 
 With Google DNS (`8.8.8.8` in `/etc/resolv.conf`) I see:
 ```
@@ -14,7 +14,7 @@ With SNSP DNS (via my laptop 10.42.0.1) test immediately succeeds:
 # echo $?
 0
 ```
-#### stdio-common/bug22
+### stdio-common/bug22
 
 Needs 2 Gb of memory for 1 user-space process which we cannot provide on HSDK w/o HIGHMEM/PAE40.
 
