@@ -59,12 +59,13 @@ mount -t nfs host_ip_address:/home/username /home/username -o nolock
    sshfs -o idmap=user username@host_ip_address:/home/username /home/username
    ```
 
-### Start Glibc test-suite on host```
+### Start Glibc test-suite on host
+```
 cd build/
 make test-wrapper='__full_path_to__/scripts/cross-test-ssh.sh root@target_ip_address' xcheck
 ```
 
-### USEFUL TIPS
+### Useful tips
 
 #### On target
 Use Google DNS which correctly resolves IPv6 names to addresses and thus `tst-getaddrinfo4` passes reliably:
@@ -73,7 +74,17 @@ echo "nameserver 8.8.8.8" > /etc/resolv.conf
 ```
 
 #### On host
-Get all available results while tests are still being executed:
-```
-find . -type f -name '*.test-result' -exec cat {} \; > all-tests.txt
-```
+1. Get all available results while tests are still being executed:
+   ```
+   find . -type f -name '*.test-result' -exec cat {} \; > all-tests.txt
+   ```
+
+2. Count all passed tests:
+   ```
+   find . -type f -name '*.test-result' -exec cat {} \; | grep PASS | wc -l
+   ```
+
+3. Count all failed tests:
+   ```
+   find . -type f -name '*.test-result' -exec cat {} \; | grep FAIL | wc -l
+   ```
