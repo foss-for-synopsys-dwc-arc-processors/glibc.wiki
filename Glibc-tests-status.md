@@ -10,6 +10,7 @@ Table of Contents
       * [nptl/test-*-printers](#nptltest--printers)
       * [posix/tst-getaddrinfo4](#posixtst-getaddrinfo4)
       * [io/ftwtest](#ioftwtest)
+      * [timezone/tst-tzset](#timezonetst-tzset)
 
 # Known failures
 ## `posix/bug-ga2`
