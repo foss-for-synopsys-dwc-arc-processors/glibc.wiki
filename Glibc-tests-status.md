@@ -151,6 +151,9 @@ fi
 So it might not be that simple to get that done with existing test execution framework.
 
 ## `timezone/tst-tzset`
+
+Patch sent out to the mailing list: https://sourceware.org/ml/libc-alpha/2018-07/msg01033.html
+
 Test gets terminated a bit too soon. We need just 2 seconds more (as of today timeout is just 5 seconds, see [timezone/tst-tzset.c](https://sourceware.org/git/?p=glibc.git;a=blob;f=timezone/tst-tzset.c;h=27f986b56dab3a25957e8d88f03c69c4e8ccb3ba;hb=HEAD#l28)) to complete the test:
 ```
 #define TIMEOUT 5
