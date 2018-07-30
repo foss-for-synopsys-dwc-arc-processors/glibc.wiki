@@ -117,7 +117,7 @@ Note there's a requirement for `Pexpect`, without it test-suite's scripts say `P
 
 But given native GDB segfaults for anything and everything (see STAR 9001364730 [arc-2018.03 | buildroot] GDB segfaults on any operation") obviously those tests fail due to GDB's crash.
 
-## posix/tst-getaddrinfo4
+## `posix/tst-getaddrinfo4`
 
 Fail if proxy DNS server returns `NOERROR` and `EAI_NODATA`, see https://sourceware.org/ml/libc-alpha/2018-07/msg01029.html.
 To work-around that problem use Google DNS server (though it leads to failure of at least `posix/bug-ga2`)
