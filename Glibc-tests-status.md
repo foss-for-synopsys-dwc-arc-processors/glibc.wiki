@@ -102,3 +102,17 @@ That's the full list of failing tests:
  * `nptl/test-mutex-printers`
  * `nptl/test-rwlockattr-printers`
  * `nptl/test-rwlock-printers`
+
+To get them executed need to have `Python3` (note not `Python2`) on target.
+But what Python script does it them executes native GDB and tries to do something via GDB's Python interface.
+So that's what I had to enable in Buildroot to get this executed:
+```
+BR2_PACKAGE_PYTHON3=y
+BR2_PACKAGE_PYTHON_PEXPECT=y
+BR2_PACKAGE_GDB=y
+BR2_PACKAGE_GDB_DEBUGGER=y
+```
+
+Note there's a requirement for `Pexpect`, without it test-suite's scripts say `PExpect 4.0 or newer must be installed to test the pretty printers.`
+
+But given native GDB segfaults for anything and everything (see STAR 9001364730 [arc-2018.03 | buildroot] GDB segfaults on any operation") obviously those tests fail due to GDB's crash.
