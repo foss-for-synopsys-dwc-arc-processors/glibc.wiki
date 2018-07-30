@@ -88,7 +88,7 @@ Expected to fail, because of missing `cpp` on target:
 
 #include ".../sunrpc/bug20790.h";
 cannot find C preprocessor: cpp
-.../sunrpc/rpcgen: C preprocessor failed with exit code 1</pre>
+# .../sunrpc/rpcgen: C preprocessor failed with exit code 1</pre>
 ```
 
 ## `nptl/test-*-printers`
