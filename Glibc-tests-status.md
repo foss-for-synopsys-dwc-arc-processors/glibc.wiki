@@ -8,7 +8,7 @@ Temporary failure in name resolution
 0
 ```
 
-With SNSP DNS (via my laptop 10.42.0.1) test immediately succeeds:
+With Synopsys DNS (via my laptop 10.42.0.1) test immediately succeeds:
 ```
 # .../build/posix/bug-ga2
 # echo $?
