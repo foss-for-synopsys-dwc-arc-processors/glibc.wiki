@@ -47,7 +47,8 @@ So to make this test executed normally we need to get more memory with either PA
 So I'd suggest to keep  `stdio-common/bug22` as a known FAIL for our current limited platform.
 
 
-## `stdlib/tst-setcontext2`, `string/tst-xbzero-opt`
+## `stdlib/tst-setcontext2`
+## `string/tst-xbzero-opt`
 
 Failing due to missing implementation of `getcontext()`/`setcontext()`.
 Funny enough in 1 test they check for return value from `getcontext()` and return `FAIL_UNSUPPORTED`, see https://sourceware.org/git/?p=glibc.git;a=blob;f=stdlib/tst-makecontext-align.c#l224:
