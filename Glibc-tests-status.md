@@ -148,3 +148,28 @@ if test `id | sed "s/uid=\([0-9]*\).*/\1/"` = 0; then
 fi
 ```
 So it might not be that simple to get that done with existing test execution framework.
+
+## `timezone/tst-tzset`
+Test gets terminated a bit too soon. We need just 2 seconds more (as of today timeout is just 5 seconds, see [timezone/tst-tzset.c](https://sourceware.org/git/?p=glibc.git;a=blob;f=timezone/tst-tzset.c;h=27f986b56dab3a25957e8d88f03c69c4e8ccb3ba;hb=HEAD#l28)) to complete the test:
+```
+#define TIMEOUT 5
+```
+
+And that's what happens now:
+```
+# time .../build/timezone/tst-tzset
+Timed out: killed the child process
+Command exited with non-zero status 1
+real    0m 5.11s
+user    0m 3.59s
+sys     0m 1.45s
+```
+
+And without timeout we run for 7 seconds total:
+```
+# time .../build/timezone/tst-tzset
+real    0m 6.95s
+user    0m 4.97s
+sys     0m 1.99s
+Command exited with non-zero status 1
+```
