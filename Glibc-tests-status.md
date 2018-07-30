@@ -184,3 +184,22 @@ sys     0m 1.99s
 # echo $?
 0
 ```
+
+## `posix/globtest`
+
+Requires the same user to be used on both target and host.
+
+In more details:
+ 1. Host executes `posix/globtest.sh` and gets user home with `echo ~` 
+ 2. On target we run `build/posix/globtest -q -t . "~"` to get local user home as well.
+    But if we run test-suite as `root` on target (`cripts/cross-test-ssh.sh root@xx.xx.xx.xx`) then test application returns `/root`
+ 3. Host compares 2 values get before and fails if values don't match.
+    ```
+    # cat posix/globtest.out
+    --- -	2018-07-28 22:02:59.025957509 +0300
+    +++ .../build/posix/globtest-out	2018-07-28 22:02:59.022597118 +0300
+    @@ -1 +1 @@
+    -/home/username
+    +/root
+    Tilde test failed
+    ```
