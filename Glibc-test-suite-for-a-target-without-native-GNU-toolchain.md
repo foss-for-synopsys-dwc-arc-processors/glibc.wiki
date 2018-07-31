@@ -40,6 +40,11 @@ The following options are required:
  * `CONFIG_FUSE_FS` - [Optional] required if host's file-system will be mounted via SSHFS
  * `CONFIG_SWAP` - [Optional] required if SWAP partition will be used to extend available memory
 
+## Glibc rebuild
+Even though that looks pretty strange but there's a need to rebuild Glibc from scratch after everything was already built by Buildroot. That's because Glibc's configuration scripts check availability of C++ compiler and if it is not found some tests later-on won't be built and run. And essentially at the time og initial Glibc compilation C++ compiler is not yet built even if it is "enabled" in Buildroot with mentioned above `BR2_INSTALL_LIBSTDCPP`.
+
+Anyways this is as simple as: `make glibc-dirclean && make`
+
 ## NFS server setup on host
 
 1. Configure exports (in `/etc/exports`):
@@ -63,28 +68,29 @@ The following options are required:
    firewall-cmd --reload
    ```
 
+## Target board setup
+
+Now when everything is built on host and ready for execution we need to start built Linux kernel on target and do some preparatory steps:
+
 ### Mount host's filesystem on target
 
-
-
-#### NFS
-##### On host
-
-
-##### On target run:
+#### Create mounting point
+Keep in mind that all paths must be the same on both host and target.
+The most obvious mounting point would be your host user's home folder. 
 ```
 mkdir -p /home/username
+```
+
+#### Mount host's file-system
+##### Via NFS
+```
 mount -t nfs host_ip_address:/home/username /home/username -o nolock
 ```
 
-#### SSHFS (Please consider using NFS)
-1. Enable `CONFIG_FUSE_FS` in Linux kernel
-2. Enable `BR2_PACKAGE_SSHFS` in Buildroot
-3. On target run:
-   ```
-   mkdir -p /home/username
-   sshfs -o idmap=user username@host_ip_address:/home/username /home/username
-   ```
+##### Via SSHFS
+```
+sshfs -o idmap=user username@host_ip_address:/home/username /home/username
+```
 
 ### Start Glibc test-suite on host
 ```
