@@ -116,24 +116,31 @@ make test-wrapper='__full_path_to__/scripts/cross-test-ssh.sh 10.42.0.100' xchec
 
 # Useful tips
 
-#### On target
-Use Google DNS which correctly resolves IPv6 names to addresses and thus `tst-getaddrinfo4` passes reliably:
+## On target
+
+### Use Google DNS server on target
+Some proxy DNS servers might not resolve names to IPv6 addresses, see [posix/tst-getaddrinfo4](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#posixtst-getaddrinfo4).
+
+For that execute:
 ```
 echo "nameserver 8.8.8.8" > /etc/resolv.conf
 ```
 
-#### On host
-1. Get all available results while tests are still being executed:
-   ```
-   find . -type f -name '*.test-result' -exec cat {} \; > all-tests.txt
-   ```
+## On host
+### Information about tests being executed
+These scripts should be executed in Glibc's `build` folder.
 
-2. Count all passed tests:
-   ```
-   find . -type f -name '*.test-result' -exec cat {} \; | grep PASS | wc -l
-   ```
+* Get all currently available results
+  ```
+  find . -type f -name '*.test-result' -exec cat {} \; > results.txt
+  ```
 
-3. Count all failed tests:
-   ```
-   find . -type f -name '*.test-result' -exec cat {} \; | grep FAIL | wc -l
-   ```
+* Count all passed tests:
+  ```
+  find . -type f -name '*.test-result' -exec cat {} \; | grep PASS | wc -l
+  ```
+
+* Count all failed tests:
+  ```
+  find . -type f -name '*.test-result' -exec cat {} \; | grep FAIL | wc -l
+  ```
