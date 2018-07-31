@@ -126,7 +126,9 @@ Now when everything is built on host and ready for execution we need to start bu
 
 #### Create mounting point
 Keep in mind that all paths must be the same on both host and target.
-The most obvious mounting point would be Glibc's source folder:
+The most obvious mounting point would be Glibc's source folder.
+
+Note if Glibc was built as a part of Buildroot then it will be an output of `realpath output/build/glibc-xxx` command:
 ```
 mkdir -p /__full_path_to_glibc_source__
 ```
