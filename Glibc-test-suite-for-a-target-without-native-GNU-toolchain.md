@@ -49,6 +49,7 @@ The following options must be enabled:
  * `BR2_INSTALL_LIBSTDCPP` - Some Glibc tests require C++ cross-compiler and in its absence won't be built and executed. 
  * `BR2_PACKAGE_OPENSSH` - Host uses SSH connection for execution of tests on the target.
  * `BR2_PACKAGE_NTP_NTPDATE` - Used to setup correct date and time on target so that user passwords are not treated as expired.
+ * `BR2_TOOLCHAIN_GLIBC_GCONV_LIBS_COPY` - Copies `gconv` libraries on target, that's required for some tests (see [iconv/test-iconvconfig](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#iconvtest-iconvconfig))
  * `BR2_PACKAGE_SSHFS` - [Optional] If SSHFS will be used for mounting host's file-system corresponding utilities must be built and installed on target.
 
 ## Linux kernel configuration
