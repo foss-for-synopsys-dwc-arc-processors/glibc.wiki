@@ -1,29 +1,46 @@
-### Introduction
-To run glibc test-suite on target without native toolchain we need to have the following 2 requirements:
+# Introduction
+To run glibc test-suite on target without native toolchain we need to conform to a couple of requirements:
 
 1. Host executes tests on target via SSH so we need to have SSH server up and running on target.
    Moreover we need to either enable paswordless login via SSH or install user's SSH key on target so that execution scripts may connect to target via SSH without asking user for entering pasword all the time (there're 5k+ tests).
    
 2. Host's filesystem must be accessible from target.
-Moreover paths must match exactly on both devices (i.e. `/home/username/glibc-testsuite` in both cases must be available and contain exectly the same data) because tests are being built on the fly and immediately get executed via SSH.
-Thus we need to mount host's filesystem with glibc testsuite on target.
+   Moreover paths must match exactly on both devices (i.e. `/home/username/glibc-testsuite` in both cases must be available and contain exectly the same data) because tests are being built on the fly and immediately get executed via SSH.
+   Thus we need to mount host's filesystem with glibc testsuite on target.
+   We have at least 2 options here: SSHFS (since SSH server is already there) or NFS.
 
-### SSH server
+   I guess SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way.
 
-This is simple - enable `BR2_PACKAGE_OPENSSH` in buildroot and patch `output/target/etc/ssh/sshd_config` with setting:
+3. The same user must be used on both host and target.
+   I.e. whichever user runs `cross-test-ssh.sh` on host must be specified for SSH connection in the wrapper. Otherwise some tests will fail, for example see [posix/globtest](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#posixglobtest).
+
+4. Some tests require much more memory than ~700 Mb we currently may use in DDR on HSDK.
+   This could be easily worked-around with use of SWAP on either micro SD-card or USB flash-drive.
+
+# Setting things up
+We use Buildroot for building toolchain, Linux kernel and root file-system because it allows to build everything except Glibc tests itself in one run.
+
+## Buildroot configuration
+To change default settings use Buildroot's configuration utility such as `menuconfig`, `xconfig`, `nconfig` or `gconfig`.
+
+The following options must be enabled:
+ * `BR2_INSTALL_LIBSTDCPP` - Some Glibc tests require C++ cross-compiler and in its absence won't be built and executed. 
+ * `BR2_PACKAGE_OPENSSH` - Host uses SSH connection for execution of tests on the target.
+ * `BR2_PACKAGE_SSHFS` - [Optional] If SSHFS will be used for mounting host's file-system corresponding utilities must be built and installed on target.
+
+## Linux kernel configuration
+If Linux kernel gets built by Buildroot it's possible to change kernel's configuration as usual but starting configuration utility by a special Buildroot's target this way:
 ```
-PermitRootLogin yes
-PermitEmptyPasswords yes
+make linux-menuconfig
 ```
-This way there will be no need to install any keys still no password will be required for host to execute tests.
 
-### Mount host's filesystem on target
+The following options are required:
+ * `CONFIG_NFS_FS` - Required to mount NFS share on target
+ * `CONFIG_FUSE_FS` - [Optional] required if host's file-system will be mounted via SSHFS
+ * `CONFIG_SWAP` - [Optional] required if SWAP partition will be used to extend available memory
 
-We have at least 2 options here: SSHFS (since SSH server is already there) or NFS.
-I guess SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way.
+## NFS server setup on host
 
-#### NFS
-##### On host
 1. Configure exports (in `/etc/exports`):
    ```
    sudo echo "/home/$USERNAME *(rw,all_squash,anonid=`id -u`,anongid=`id -g`)" > /etc/exports
@@ -44,6 +61,14 @@ I guess SSHFS should work just fine but NFS is supposed to be more reliable here
    firewall-cmd --permanent --add-service=rpc-bind
    firewall-cmd --reload
    ```
+
+### Mount host's filesystem on target
+
+
+
+#### NFS
+##### On host
+
 
 ##### On target run:
 ```
