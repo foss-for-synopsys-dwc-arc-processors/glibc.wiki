@@ -7,9 +7,10 @@ To run glibc test-suite on target without native toolchain we need to conform to
 2. Host's filesystem must be accessible from target.
    Moreover paths must match exactly on both devices (i.e. `/home/username/glibc-testsuite` in both cases must be available and contain exectly the same data) because tests are being built on the fly and immediately get executed via SSH.
    Thus we need to mount host's filesystem with glibc testsuite on target.
+
    We have at least 2 options here: SSHFS (since SSH server is already there) or NFS.
 
-   I guess SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way.
+   Even though SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way. SSHFS benefit is it might be use for mounting file-system of any remote machine which is accessible via SSH while NFS share must be explicitly set and made available.
 
 3. The same user must be used on both host and target.
    I.e. whichever user runs `cross-test-ssh.sh` on host must be specified for SSH connection in the wrapper. Otherwise some tests will fail, for example see [posix/globtest](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#posixglobtest).
