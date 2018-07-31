@@ -47,6 +47,7 @@ To change default settings use Buildroot's configuration utility such as `menuco
 The following options must be enabled:
  * `BR2_INSTALL_LIBSTDCPP` - Some Glibc tests require C++ cross-compiler and in its absence won't be built and executed. 
  * `BR2_PACKAGE_OPENSSH` - Host uses SSH connection for execution of tests on the target.
+ * `BR2_PACKAGE_NTP_NTPDATE` - Used to setup correct date and time on target so that user passwords are not treated as expired.
  * `BR2_PACKAGE_SSHFS` - [Optional] If SSHFS will be used for mounting host's file-system corresponding utilities must be built and installed on target.
 
 ## Linux kernel configuration
@@ -92,18 +93,34 @@ Anyways this is as simple as: `make glibc-dirclean && make`
 
 Now when everything is built on host and ready for execution we need to start built Linux kernel on target and do some preparatory steps:
 
-### Prepare user
-It's required to have on target the same user as on host so let's create one:
-```
-mkdir /home
-adduser username
-```
-Now to let host to connect to the target's SSH server without asking user for password (otherwise user will need to enter password for all 5000+ tests) it's required to install host user's public key.
-We'll do it with help of `ssh-copy-id` on host:
-```
-ssh-copy-id -i ~/.ssh/id_rsa.pub 10.42.0.100
-```
-where `10.42.0.100` is target's IP-address.
+### Generic preparations
+1. Make sure Ethernet interface is up and running:
+   ```
+   udhcpc
+   ```
+
+2. Set correct date and time (for that we need to have working internet connection already):
+   ```
+   ntpdate
+   ```
+
+3. Create `home` folder, otherwise on user creation its home folder won't appear:
+   ```
+   mkdir /home
+   ```
+
+4. Create a user. Note it's required to have on target the same user as on host so let's create one:
+   ```
+   adduser username
+   ```
+
+5. Install public key on target
+   Now to let host to connect to the target's SSH server without asking user for password (otherwise user will need to enter password for all 5000+ tests) it's required to install host user's public key.
+   We'll do it with help of `ssh-copy-id` on host:
+   ```
+   ssh-copy-id -i ~/.ssh/id_rsa.pub 10.42.0.100
+   ```
+   where `10.42.0.100` is target's IP-address.
 
 ### Mount host's filesystem on target
 
