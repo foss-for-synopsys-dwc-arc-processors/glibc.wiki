@@ -126,20 +126,20 @@ Now when everything is built on host and ready for execution we need to start bu
 
 #### Create mounting point
 Keep in mind that all paths must be the same on both host and target.
-The most obvious mounting point would be your host user's home folder. 
+The most obvious mounting point would be Glibc's source folder:
 ```
-mkdir -p /home/username
+mkdir -p /__full_path_to_glibc_source__
 ```
 
 #### Mount host's file-system
  * Via NFS (recommended)
    ```
-   mount -t nfs 10.42.0.1:/home/username /home/username -o nolock
+   mount -t nfs 10.42.0.1:/__full_path_to_glibc_source__ /__full_path_to_glibc_source__ -o nolock
    ```
 
  * Via SSHFS (if NFS-share is not available)
    ```
-   sshfs -o idmap=user username@10.42.0.1:/home/username /home/username
+   sshfs -o idmap=user username@10.42.0.1:/__full_path_to_glibc_source__ /__full_path_to_glibc_source__
    ```
 Note `10.42.0.1` here is host's IP-address.
 
@@ -151,7 +151,7 @@ Note if Glibc was built as a part of Buildroot then we need to `cd` into `output
 
 Then start execution of entire test-suite:
 ```
-make test-wrapper='__full_path_to__/scripts/cross-test-ssh.sh 10.42.0.100' xcheck
+make test-wrapper='/__full_path_to_glibc_source__/scripts/cross-test-ssh.sh 10.42.0.100' xcheck
 ```
 
 # Useful tips
