@@ -100,7 +100,7 @@ adduser username
 Now to let host to connect to the target's SSH server without asking user for password (otherwise user will need to enter password for all 5000+ tests) it's required to install host user's public key.
 We'll do it with help of `ssh-copy-id` on host:
 ```
-ssh-copy-id 10.42.0.100
+ssh-copy-id -i ~/.ssh/id_rsa.pub 10.42.0.100
 ```
 where `10.42.0.100` is target's IP-address.
 
