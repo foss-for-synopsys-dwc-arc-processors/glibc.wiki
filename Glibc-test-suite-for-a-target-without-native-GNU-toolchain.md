@@ -123,6 +123,17 @@ Some proxy DNS servers might not resolve names to IPv6 addresses, see [posix/tst
 
 For that execute: `echo "nameserver 8.8.8.8" > /etc/resolv.conf`
 
+### USe swap partition on micro SD-card or USB flash-drive
+Since some tests require more than 1Gb of memory on platforms with limited amount of RAM swap partition might be a viable option.
+
+1. Make sure `CONFIG_SWAP` is enabled in Linux kernel configuration
+2. Create "Linux swap" partition on micro SD-card or USB flash-drive (for simplicity do it on host system)
+3. Insert SD-card or USB flash-drive with swap partition into HSDK and enable swap:
+   ```
+   mkswap /dev/sda2
+   swapon -a -e /dev/sda2
+   ```
+   where `/dev/sda2` is swap partition. In that example USB's 2-nd partition was used. If one wants to use SD-card for that use `/dev/mmcblkp2` for its second partition.
 ## On host
 ### Information about tests being executed
 These scripts should be executed in Glibc's `build` folder.
