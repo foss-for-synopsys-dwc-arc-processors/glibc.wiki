@@ -1,3 +1,25 @@
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Setting things up](#setting-things-up)
+      * [Buildroot configuration](#buildroot-configuration)
+      * [Linux kernel configuration](#linux-kernel-configuration)
+      * [Glibc rebuild](#glibc-rebuild)
+      * [NFS server setup on host](#nfs-server-setup-on-host)
+      * [Target board setup](#target-board-setup)
+         * [Prepare user](#prepare-user)
+         * [Mount host's filesystem on target](#mount-hosts-filesystem-on-target)
+            * [Create mounting point](#create-mounting-point)
+            * [Mount host's file-system](#mount-hosts-file-system)
+   * [Glibc test-suite execution](#glibc-test-suite-execution)
+   * [Useful tips](#useful-tips)
+      * [On target](#on-target)
+         * [Use Google DNS server on target](#use-google-dns-server-on-target)
+         * [USe swap partition on micro SD-card or USB flash-drive](#use-swap-partition-on-micro-sd-card-or-usb-flash-drive)
+      * [On host](#on-host)
+         * [Information about tests being executed](#information-about-tests-being-executed)
+
 # Introduction
 Glibc test-suite was created in assumption that it will be run natively (i.e. on the same host where it was built) and even though now there's a way to run tests on remote target we still need to mimic "native" execution. For that we need:
 
