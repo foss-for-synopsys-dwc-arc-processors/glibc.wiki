@@ -70,8 +70,17 @@ Anyways this is as simple as: `make glibc-dirclean && make`
 
 Now when everything is built on host and ready for execution we need to start built Linux kernel on target and do some preparatory steps:
 
-### Create user
-
+### Prepare user
+It's required to have on target the same user as on host so let's create one:
+```
+adduser username
+```
+Now to let host to connect to the target's SSH server without asking user for password (otherwise user will need to enter password for all 5000+ tests) it's required to install host user's public key.
+We'll do it with help of `ssh-copy-id` on host:
+```
+ssh-copy-id 10.42.0.100
+```
+where `10.42.0.100` is target's IP-address.
 
 ### Mount host's filesystem on target
 
@@ -85,21 +94,27 @@ mkdir -p /home/username
 #### Mount host's file-system
  * Via NFS (recommended)
    ```
-   mount -t nfs host_ip_address:/home/username /home/username -o nolock
+   mount -t nfs 10.42.0.1:/home/username /home/username -o nolock
    ```
 
  * Via SSHFS (if NFS-share is not available)
    ```
-   sshfs -o idmap=user username@host_ip_address:/home/username /home/username
+   sshfs -o idmap=user username@10.42.0.1:/home/username /home/username
    ```
+Note `10.42.0.1` here is host's IP-address.
 
-### Start Glibc test-suite on host
+# Glibc test-suite execution
+As already mentioned the whole process is controlled from host. It's important to note that tests are being built right before execution.
+
+Before execution of tests we need to `cd` into `build` folder of `glibc`.
+Note if Glibc was built as a part of Buildroot then we need to `cd` into `output/build/glibc-xxx/build/`.
+
+Then start execution of entire test-suite:
 ```
-cd build/
-make test-wrapper='__full_path_to__/scripts/cross-test-ssh.sh root@target_ip_address' xcheck
+make test-wrapper='__full_path_to__/scripts/cross-test-ssh.sh 10.42.0.100' xcheck
 ```
 
-### Useful tips
+# Useful tips
 
 #### On target
 Use Google DNS which correctly resolves IPv6 names to addresses and thus `tst-getaddrinfo4` passes reliably:
