@@ -82,15 +82,15 @@ mkdir -p /home/username
 ```
 
 #### Mount host's file-system
-##### Via NFS
-```
-mount -t nfs host_ip_address:/home/username /home/username -o nolock
-```
+ * Via NFS (recommended)
+   ```
+   mount -t nfs host_ip_address:/home/username /home/username -o nolock
+   ```
 
-##### Via SSHFS
-```
-sshfs -o idmap=user username@host_ip_address:/home/username /home/username
-```
+ * Via SSHFS (if NFS-share is not available)
+   ```
+   sshfs -o idmap=user username@host_ip_address:/home/username /home/username
+   ```
 
 ### Start Glibc test-suite on host
 ```
