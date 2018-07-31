@@ -121,10 +121,7 @@ make test-wrapper='__full_path_to__/scripts/cross-test-ssh.sh 10.42.0.100' xchec
 ### Use Google DNS server on target
 Some proxy DNS servers might not resolve names to IPv6 addresses, see [posix/tst-getaddrinfo4](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#posixtst-getaddrinfo4).
 
-For that execute:
-```
-echo "nameserver 8.8.8.8" > /etc/resolv.conf
-```
+For that execute: `echo "nameserver 8.8.8.8" > /etc/resolv.conf`
 
 ## On host
 ### Information about tests being executed
