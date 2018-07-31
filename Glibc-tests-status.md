@@ -2,7 +2,6 @@ Table of Contents
 =================
 
    * [Failures to look at](#failures-to-look-at)
-      * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
    * [Known failures](#known-failures)
       * [posix/bug-ga2](#posixbug-ga2)
       * [stdio-common/bug22](#stdio-commonbug22)
@@ -16,9 +15,9 @@ Table of Contents
       * [timezone/tst-tzset](#timezonetst-tzset)
       * [posix/globtest](#posixglobtest)
       * [localedata/sort-test](#localedatasort-test)
+      * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
 
 # Failures to look at
-## `iconv/test-iconvconfig`
 
 
 # Known failures
@@ -219,3 +218,6 @@ To reproduce failure without SWAP run:
 ```
 LOCPATH=.../build/localedata LC_ALL=C LC_ALL=cmn_TW.UTF-8 .../build/localedata/xfrm-test 10401 -nocache < .../localedata/cmn_TW.UTF-8.in > /dev/null
 ```
+
+## `iconv/test-iconvconfig`
+Requires `gconv` libs to be installed on target. Which happens if `BR2_TOOLCHAIN_GLIBC_GCONV_LIBS_COPY` is enabled in Buildroot.
