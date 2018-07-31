@@ -225,6 +225,10 @@ LOCPATH=.../build/localedata LC_ALL=C LC_ALL=cmn_TW.UTF-8 .../build/localedata/x
 ## `iconv/test-iconvconfig`
 Requires `gconv` libs to be installed on target. Which happens if `BR2_TOOLCHAIN_GLIBC_GCONV_LIBS_COPY` is enabled in Buildroot.
 
+Also it's required to create initial `/usr/lib/gconv/gconv-modules.cache` with `iconvconfig`:
+```
+/__full_path_to_glibc__/build/iconv/iconvconfig
+```
 
 ## `nptl/tst-tls3-malloc`
 With enabled fatal signals causes system dead-lock.
