@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Failures to look at](#failures-to-look-at)
    * [Known failures](#known-failures)
       * [posix/bug-ga2](#posixbug-ga2)
@@ -16,7 +17,8 @@ Table of Contents
       * [posix/globtest](#posixglobtest)
       * [localedata/sort-test](#localedatasort-test)
       * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
-      * [nptl/tst-tls3-malloc](#nptl/tst-tls3-malloc)
+      * [nptl/tst-tls3-malloc](#nptltst-tls3-malloc)
+
 
 # Failures to look at
 
