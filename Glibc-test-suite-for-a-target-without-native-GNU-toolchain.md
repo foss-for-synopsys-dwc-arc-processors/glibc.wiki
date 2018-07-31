@@ -1,22 +1,20 @@
 # Introduction
-To run glibc test-suite on target without native toolchain we need to conform to a couple of requirements:
+Glibc test-suite was created in assumption that it will be run natively (i.e. on the same host where it was built) and even though now there's a way to run tests on remote target we still need to mimic "native" execution. For that we need:
 
-1. Host executes tests on target via SSH so we need to have SSH server up and running on target.
-   Moreover we need to either enable paswordless login via SSH or install user's SSH key on target so that execution scripts may connect to target via SSH without asking user for entering pasword all the time (there're 5k+ tests).
-   
-2. Host's filesystem must be accessible from target.
-   Moreover paths must match exactly on both devices (i.e. `/home/username/glibc-testsuite` in both cases must be available and contain exectly the same data) because tests are being built on the fly and immediately get executed via SSH.
-   Thus we need to mount host's filesystem with glibc testsuite on target.
+* Use the same user on both host and target.
+  I.e. whichever user runs `cross-test-ssh.sh` on host must be specified for SSH connection in the wrapper. Otherwise some tests will fail, for example see [posix/globtest](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#posixglobtest).
 
-   We have at least 2 options here: SSHFS (since SSH server is already there) or NFS.
+* Host's file-system must be accessible from target.
+  Moreover paths must match exactly on both devices (i.e. `/home/username/glibc-testsuite` in both cases must be available and contain exactly the same data) because tests are being built on the fly and immediately get executed via SSH.
+  Thus we need to mount host's filesystem with glibc testsuite on target.
 
-   Even though SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way. SSHFS benefit is it might be use for mounting file-system of any remote machine which is accessible via SSH while NFS share must be explicitly set and made available.
+  We have at least 2 options here: NFS or SSHFS.
 
-3. The same user must be used on both host and target.
-   I.e. whichever user runs `cross-test-ssh.sh` on host must be specified for SSH connection in the wrapper. Otherwise some tests will fail, for example see [posix/globtest](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#posixglobtest).
+  Even though SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way. SSHFS benefit is it might be use for mounting file-system of any remote machine which is accessible via SSH while NFS share must be explicitly set and made available.
 
-4. Some tests require much more memory than ~700 Mb we currently may use in DDR on HSDK.
-   This could be easily worked-around with use of SWAP on either micro SD-card or USB flash-drive.
+Additionally since we're are talking about remote execution (host drives the whole process) we need to have SSH server on target so that host may login onto target and execute tests or special scripts.
+
+Also note that some tests require much more memory than ~700 Mb we currently may use in DDR on HSDK. Fortunately this could be easily worked-around with use of SWAP on either micro SD-card or USB flash-drive.
 
 # Setting things up
 We use Buildroot for building toolchain, Linux kernel and root file-system because it allows to build everything except Glibc tests itself in one run.
@@ -71,6 +69,9 @@ Anyways this is as simple as: `make glibc-dirclean && make`
 ## Target board setup
 
 Now when everything is built on host and ready for execution we need to start built Linux kernel on target and do some preparatory steps:
+
+### Create user
+
 
 ### Mount host's filesystem on target
 
