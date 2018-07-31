@@ -95,6 +95,7 @@ Now when everything is built on host and ready for execution we need to start bu
 ### Prepare user
 It's required to have on target the same user as on host so let's create one:
 ```
+mkdir /home
 adduser username
 ```
 Now to let host to connect to the target's SSH server without asking user for password (otherwise user will need to enter password for all 5000+ tests) it's required to install host user's public key.
