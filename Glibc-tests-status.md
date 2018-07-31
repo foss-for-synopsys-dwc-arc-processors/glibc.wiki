@@ -16,6 +16,7 @@ Table of Contents
       * [posix/globtest](#posixglobtest)
       * [localedata/sort-test](#localedatasort-test)
       * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
+      * [nptl/tst-tls3-malloc](#nptl/tst-tls3-malloc)
 
 # Failures to look at
 
@@ -221,3 +222,11 @@ LOCPATH=.../build/localedata LC_ALL=C LC_ALL=cmn_TW.UTF-8 .../build/localedata/x
 
 ## `iconv/test-iconvconfig`
 Requires `gconv` libs to be installed on target. Which happens if `BR2_TOOLCHAIN_GLIBC_GCONV_LIBS_COPY` is enabled in Buildroot.
+
+
+## `nptl/tst-tls3-malloc`
+With enabled fatal signals causes system dead-lock.
+Work-around is to disable fatal signals with:
+```
+echo 0 > /proc/sys/kernel/print-fatal-signals
+```
