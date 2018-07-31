@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Introduction](#introduction)
    * [Setting things up](#setting-things-up)
       * [Buildroot configuration](#buildroot-configuration)
@@ -8,7 +9,7 @@ Table of Contents
       * [Glibc rebuild](#glibc-rebuild)
       * [NFS server setup on host](#nfs-server-setup-on-host)
       * [Target board setup](#target-board-setup)
-         * [Prepare user](#prepare-user)
+         * [Generic preparations](#generic-preparations)
          * [Mount host's filesystem on target](#mount-hosts-filesystem-on-target)
             * [Create mounting point](#create-mounting-point)
             * [Mount host's file-system](#mount-hosts-file-system)
