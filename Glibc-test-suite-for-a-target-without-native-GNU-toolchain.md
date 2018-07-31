@@ -127,6 +127,15 @@ For that execute: `echo "nameserver 8.8.8.8" > /etc/resolv.conf`
 ### Information about tests being executed
 These scripts should be executed in Glibc's `build` folder.
 
-* Get all currently available results: `find . -type f -name '*.test-result' -exec cat {} \; > results.txt`
-* Count all passed tests: `find . -type f -name '*.test-result' -exec cat {} \; | grep PASS | wc -l`
-* Count all failed tests: `find . -type f -name '*.test-result' -exec cat {} \; | grep FAIL | wc -l`
+* Get all currently available results:
+  ```
+  find . -type f -name '*.test-result' -exec cat {} \; > results.txt
+  ```
+* Count all passed tests:
+  ```
+  find . -type f -name '*.test-result' -exec cat {} \; | grep PASS | wc -l
+  ```
+* Count all failed tests:
+  ```
+  find . -type f -name '*.test-result' -exec cat {} \; | grep FAIL | wc -l
+  ```
