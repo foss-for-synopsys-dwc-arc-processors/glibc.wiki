@@ -3,7 +3,6 @@ Table of Contents
 
    * [Failures to look at](#failures-to-look-at)
       * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
-      * [localedata/sort-test](#localedatasort-test)
    * [Known failures](#known-failures)
       * [posix/bug-ga2](#posixbug-ga2)
       * [stdio-common/bug22](#stdio-commonbug22)
@@ -16,10 +15,11 @@ Table of Contents
       * [io/ftwtest](#ioftwtest)
       * [timezone/tst-tzset](#timezonetst-tzset)
       * [posix/globtest](#posixglobtest)
+      * [localedata/sort-test](#localedatasort-test)
 
 # Failures to look at
 ## `iconv/test-iconvconfig`
-## `localedata/sort-test`
+
 
 # Known failures
 ## `posix/bug-ga2`
@@ -211,3 +211,11 @@ In more details:
     +/root
     Tilde test failed
     ```
+
+## `localedata/sort-test`
+
+Requires more RAM. With enabled SWAP test passes as expected.
+To reproduce failure without SWAP run:
+```
+LOCPATH=.../build/localedata LC_ALL=C LC_ALL=cmn_TW.UTF-8 .../build/localedata/xfrm-test 10401 -nocache < .../localedata/cmn_TW.UTF-8.in > /dev/null
+```
