@@ -174,10 +174,10 @@ Since some tests require more than 1Gb of memory on platforms with limited amoun
 2. Create "Linux swap" partition on micro SD-card or USB flash-drive (for simplicity do it on host system)
 3. Insert SD-card or USB flash-drive with swap partition into HSDK and enable swap:
    ```
-   mkswap /dev/sda2
-   swapon -a -e /dev/sda2
+   mkswap /dev/mmcblk0p3
+   swapon -a -e /dev/mmcblk0p3
    ```
-   where `/dev/sda2` is swap partition. In that example USB's 2-nd partition was used. If one wants to use SD-card for that use `/dev/mmcblkp2` for its second partition.
+   where `/dev/mmcblk0p3` is swap partition. In that example MMC's 3-rd partition was used. If one wants to use USB for that use `/dev/sda3` for its third partition.
 ## On host
 ### Information about tests being executed
 These scripts should be executed in Glibc's `build` folder.
