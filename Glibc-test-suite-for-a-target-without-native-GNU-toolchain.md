@@ -143,7 +143,7 @@ mkdir -p /__full_path_to_glibc_source__
 
  * Via SSHFS (if NFS-share is not available)
    ```
-   sshfs -o idmap=user username@10.42.0.1:/__full_path_to_glibc_source__ /__full_path_to_glibc_source__
+   sshfs -o idmap=user,allow_other username@10.42.0.1:/__full_path_to_glibc_source__ /__full_path_to_glibc_source__
    ```
 Note `10.42.0.1` here is host's IP-address.
 
