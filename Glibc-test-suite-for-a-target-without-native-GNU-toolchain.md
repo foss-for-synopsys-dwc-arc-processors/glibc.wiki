@@ -179,6 +179,11 @@ Since some tests require more than 1Gb of memory on platforms with limited amoun
    ```
    where `/dev/mmcblk0p3` is swap partition. In that example MMC's 3-rd partition was used. If one wants to use USB for that use `/dev/sda3` for its third partition.
 ## On host
+### Add timeout for frozen tests in the executor script
+Change the last line of the file scripts/cross-test-ssh.sh to:
+```
+timeout --foreground 20m $ssh "$host" /bin/sh -c "$full_command"
+```
 ### Information about tests being executed
 These scripts should be executed in Glibc's `build` folder.
 
