@@ -19,6 +19,7 @@ Table of Contents
          * [Use Google DNS server on target](#use-google-dns-server-on-target)
          * [USe swap partition on micro SD-card or USB flash-drive](#use-swap-partition-on-micro-sd-card-or-usb-flash-drive)
       * [On host](#on-host)
+         * [Add timeout for frozen tests in the executor script](#add-timeout-for-frozen-tests-in-the-executor-script)
          * [Information about tests being executed](#information-about-tests-being-executed)
 
 # Introduction
