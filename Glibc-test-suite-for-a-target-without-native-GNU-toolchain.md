@@ -73,7 +73,7 @@ Anyways this is as simple as: `make glibc-dirclean && make`
 
 1. Configure exports (in `/etc/exports`):
    ```
-   sudo echo "/home/$USERNAME *(rw,all_squash,anonid=`id -u`,anongid=`id -g`)" > /etc/exports
+   sudo echo "/home/$USERNAME *(rw,all_squash,anonuid=`id -u`,anongid=`id -g`)" > /etc/exports
    ```
    Note `all_squash` and `anonuid`/`anongid` are required for mapping target's user to you user on host.
 
