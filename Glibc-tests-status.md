@@ -245,7 +245,6 @@ See STAR 9001397897 "[glibc] FAIL: stdlib/tst-strtod-round"
 
 ## stdio-common/tfformat
 See STAR 9001397900 "[glibc] HANGS: stdio-common/tfformat"
-Hangs on `stdio-common/tfformat`
 
 ## nptl/tst-tls6
 See STAR 9001397835 "[glibc] FAIL: nptl/tst-tls6 in the test-suite"
