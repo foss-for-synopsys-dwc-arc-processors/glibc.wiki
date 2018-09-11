@@ -18,6 +18,9 @@ Table of Contents
       * [localedata/sort-test](#localedatasort-test)
       * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
       * [nptl/tst-tls3-malloc](#nptltst-tls3-malloc)
+      * [stdlib/tst-strtod-round](#stdlibtst-strtod-round)
+      * [stdio-common/tfformat](#stdio-commontfformat)
+      * [nptl/tst-tls6](#nptltst-tls6)
 
 
 # Failures to look at
