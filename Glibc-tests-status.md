@@ -6,8 +6,6 @@ Table of Contents
    * [Known failures](#known-failures)
       * [posix/bug-ga2](#posixbug-ga2)
       * [stdio-common/bug22](#stdio-commonbug22)
-      * [stdlib/tst-setcontext2](#stdlibtst-setcontext2)
-      * [string/tst-xbzero-opt](#stringtst-xbzero-opt)
       * [sunrpc/bug20790](#sunrpcbug20790)
       * [nptl/test-*-printers](#nptltest--printers)
       * [posix/tst-getaddrinfo4](#posixtst-getaddrinfo4)
@@ -20,10 +18,15 @@ Table of Contents
       * [nptl/tst-tls3-malloc](#nptltst-tls3-malloc)
       * [stdlib/tst-strtod-round](#stdlibtst-strtod-round)
       * [stdio-common/tfformat](#stdio-commontfformat)
-      * [nptl/tst-tls6](#nptltst-tls6)
 
 
 # Failures to look at
+
+## stdlib/tst-strtod-round
+See STAR 9001397897 "[glibc] FAIL: stdlib/tst-strtod-round"
+
+## stdio-common/tfformat
+See STAR 9001397900 "[glibc] HANGS: stdio-common/tfformat"
 
 
 # Known failures
@@ -74,36 +77,6 @@ So to make this test executed normally we need to get more memory with either PA
 
 So I'd suggest to keep  `stdio-common/bug22` as a known FAIL for our current limited platform.
 
-
-## `stdlib/tst-setcontext2`
-## `string/tst-xbzero-opt`
-
-Failing due to missing implementation of `getcontext()`/`setcontext()`.
-Funny enough in 1 test they check for return value from `getcontext()` and return `FAIL_UNSUPPORTED`, see https://sourceware.org/git/?p=glibc.git;a=blob;f=stdlib/tst-makecontext-align.c#l224:
-```
-   if (getcontext (&ucp) != 0)
-      FAIL_UNSUPPORTED ("getcontext");
-```
-Thus we're seeing:
-```
-UNSUPPORTED: stdlib/tst-setcontext3
-```
-
-So we may either implement `getcontext()`/`setcontext()` or add a check as in `tst-makecontext-align.c`.
-BTW that's funny why we mention `gettext` in `sysdeps/unix/sysv/linux/arc/libc.abilist`:
-```
-GLIBC_2.27 getcontext F
-```
-
-BTW this issue is even seen on test linkage on host machine:
-```
-arc-linux-gcc tst-xbzero-opt.c 
-/tmp/ccHlEIEi.o: In function `main':
-tst-xbzero-opt.c:(.text+0x58a): warning: getcontext is not implemented and will always fail
-tst-xbzero-opt.c:(.text+0x5ec): warning: makecontext is not implemented and will always fail
-/tmp/ccHlEIEi.o: In function `setup_no_clear':
-tst-xbzero-opt.c:(.text+0x5c): warning: swapcontext is not implemented and will always fail
-```
 
 ## `sunrpc/bug20790`
 
@@ -239,12 +212,3 @@ Work-around is to disable fatal signals with:
 ```
 echo 0 > /proc/sys/kernel/print-fatal-signals
 ```
-
-## stdlib/tst-strtod-round
-See STAR 9001397897 "[glibc] FAIL: stdlib/tst-strtod-round"
-
-## stdio-common/tfformat
-See STAR 9001397900 "[glibc] HANGS: stdio-common/tfformat"
-
-## nptl/tst-tls6
-See STAR 9001397835 "[glibc] FAIL: nptl/tst-tls6 in the test-suite"
