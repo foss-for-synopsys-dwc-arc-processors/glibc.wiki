@@ -15,18 +15,12 @@ Table of Contents
       * [posix/globtest](#posixglobtest)
       * [localedata/sort-test](#localedatasort-test)
       * [iconv/test-iconvconfig](#iconvtest-iconvconfig)
-      * [nptl/tst-tls3-malloc](#nptltst-tls3-malloc)
-      * [stdlib/tst-strtod-round](#stdlibtst-strtod-round)
-      * [stdio-common/tfformat](#stdio-commontfformat)
+
 
 
 # Failures to look at
 
-## stdlib/tst-strtod-round
-See STAR 9001397897 "[glibc] FAIL: stdlib/tst-strtod-round"
-
-## stdio-common/tfformat
-See STAR 9001397900 "[glibc] HANGS: stdio-common/tfformat"
+N/a
 
 
 # Known failures
@@ -204,11 +198,4 @@ Requires `gconv` libs to be installed on target. Which happens if `BR2_TOOLCHAIN
 Also it's required to create initial `/usr/lib/gconv/gconv-modules.cache` with `iconvconfig`:
 ```
 /__full_path_to_glibc__/build/iconv/iconvconfig
-```
-
-## `nptl/tst-tls3-malloc`
-With enabled fatal signals causes system dead-lock.
-Work-around is to disable fatal signals with:
-```
-echo 0 > /proc/sys/kernel/print-fatal-signals
 ```
