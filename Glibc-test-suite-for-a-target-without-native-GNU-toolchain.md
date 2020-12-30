@@ -187,6 +187,14 @@ Then start execution of entire test-suite:
 make test-wrapper='/__full_path_to_glibc_source__/scripts/cross-test-ssh.sh 10.42.0.100' xcheck
 ```
 
+To pass specific SSH port to `cross-test-ssh.sh` use `--ssh ${SSH_CMD}`. Where `SSH_CMD` should not contain spaces because it causes some tests to fail. Wrapper can be used to bypass this behavior, for example for port `5522`:
+```
+$ cat ssh-p5522
+#!/bin/sh
+
+exec ssh -p 5522 "$@"
+```
+
 # Useful tips
 
 ## On target
