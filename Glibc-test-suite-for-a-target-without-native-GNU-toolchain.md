@@ -9,6 +9,7 @@ Table of Contents
       * [Glibc rebuild](#glibc-rebuild)
       * [NFS server setup on host](#nfs-server-setup-on-host)
       * [Target board setup](#target-board-setup)
+         * [QEMU configuration](#qemu-configuration)
          * [Generic preparations](#generic-preparations)
          * [Mount host's filesystem on target](#mount-hosts-filesystem-on-target)
             * [Create mounting point](#create-mounting-point)
@@ -34,7 +35,7 @@ Glibc test-suite was created in assumption that it will be run natively (i.e. on
 
   We have at least 2 options here: NFS or SSHFS.
 
-  Even though SSHFS should work just fine but NFS is supposed to be more reliable here as its entire support is implemented in the Linux kernel and we sort of know it works quite stable. That said NFS is a recommended way. SSHFS benefit is it might be use for mounting file-system of any remote machine which is accessible via SSH while NFS share must be explicitly set and made available.
+  SSHFS may sporadically fail with `symbol lookup error: ./csu/test-as-const-tcb-offsets: undefined symbol: __libc_start_main, version GLIBC_2.32`. That said NFS is a recommended way.
 
 Additionally since we're are talking about remote execution (host drives the whole process) we need to have SSH server on target so that host may login onto target and execute tests or special scripts.
 
@@ -49,9 +50,16 @@ To change default settings use Buildroot's configuration utility such as `menuco
 The following options must be enabled:
  * `BR2_INSTALL_LIBSTDCPP` - Some Glibc tests require C++ cross-compiler and in its absence won't be built and executed. 
  * `BR2_PACKAGE_OPENSSH` - Host uses SSH connection for execution of tests on the target.
- * `BR2_PACKAGE_NTP_NTPDATE` - Used to setup correct date and time on target so that user passwords are not treated as expired.
+ * `BR2_PACKAGE_NTP` and `BR2_PACKAGE_NTP_NTPDATE` - Used to setup correct date and time on target so that user passwords are not treated as expired.
  * `BR2_TOOLCHAIN_GLIBC_GCONV_LIBS_COPY` - Copies `gconv` libraries on target, that's required for some tests (see [iconv/test-iconvconfig](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki/Glibc-tests-status#iconvtest-iconvconfig))
+ * `BR2_PACKAGE_NFS_UTILS` - To be able to mount NFS.
  * `BR2_PACKAGE_SSHFS` - [Optional] If SSHFS will be used for mounting host's file-system corresponding utilities must be built and installed on target.
+
+For QEMU please use `snps_archs38_haps_defconfig` with options above and also:
+ * `BR2_LINUX_KERNEL_DEFCONFIG` - set to `haps_hs` (disable SMP).
+ * `BR2_TARGET_ROOTFS_INITRAMFS` - build-in initial ramfs to kernel.
+ * `BR2_SYSTEM_DHCP="eth0"` - Because we are going to run QEMU user network with DHCP enabled.
+ * `BR2_PACKAGE_HAVEGED` - [Optional] Used to collect lower-quality entropy for linux kernel random generator which speeds up rng initialization and ssh daemon startup. It is also recommended to pre-generate sshd keys and provide it to buildroot via overlay.
 
 ## Linux kernel configuration
 If Linux kernel gets built by Buildroot it's possible to change kernel's configuration as usual but starting configuration utility by a special Buildroot's target this way:
@@ -63,6 +71,9 @@ The following options are required:
  * `CONFIG_NFS_FS` - Required to mount NFS share on target
  * `CONFIG_FUSE_FS` - [Optional] required if host's file-system will be mounted via SSHFS
  * `CONFIG_SWAP` - [Optional] required if SWAP partition will be used to extend available memory
+
+Additional configuration for QEMU:
+ * Apply following kernel [patch](https://github.com/abrodkin/linux/commit/a5ecd5c3f644118e94e8dedd4d1ac337a5b3ddb5) to restrict instruction set.
 
 ## Glibc rebuild
 Even though that looks pretty strange but there's a need to rebuild Glibc from scratch after everything was already built by Buildroot. That's because Glibc's configuration scripts check availability of C++ compiler and if it is not found some tests later-on won't be built and run. And essentially at the time og initial Glibc compilation C++ compiler is not yet built even if it is "enabled" in Buildroot with mentioned above `BR2_INSTALL_LIBSTDCPP`.
@@ -81,6 +92,8 @@ Anyways this is as simple as: `make glibc-dirclean && make`
       * Might be really harmful to your system
       * Target will generate files on host's filesystem owned by host's `root` user so if glibc's testsuite is executed by normal user test results won't be accessible for it. And idea to run testsuite by local `root` is very dangerous so please don't do that!
 
+   For QEMU user network support it is also required to have `insecure` oiption set. QEMU user network is NATed so NFS should allow any source ports.
+
 2. Start NFS server
    ```
    sudo systemctl start nfs
@@ -95,6 +108,21 @@ Anyways this is as simple as: `make glibc-dirclean && make`
 ## Target board setup
 
 Now when everything is built on host and ready for execution we need to start built Linux kernel on target and do some preparatory steps:
+
+### QEMU configuration
+If you want to use [QEMU](https://github.com/foss-for-synopsys-dwc-arc-processors/qemu) as a target for glibc testing use the following command:
+```
+qemu-system-arc -cpu archs -display none -kernel "${BUILDROOT_TOP}/output/image/vmlinux" \
+                -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:${GUEST_SSH_PORT}-:22" \
+                -device virtio-net-device,netdev=net0 --global cpu.freq_hz=50000000
+```
+
+Where:
+ * `BUILDROOT_TOP` - path to buildroot top directory.
+ * `GUEST_SSH_PORT` - port to be used on host to connect to guest ssh. So QEMU guest can be reached via `ssh -p "$GUEST_SSH_PORT" 127.0.0.1`.
+ * `--global cpu.freq_hz=50000000` -- needed for `haps_hs` config to have properly worked clock.
+
+If DHCP is configured on [Buildroot configuration](#buildroot-configuration) step host can be reached from guest via 10.0.2.15 (see [QEMU user network](https://wiki.qemu.org/Documentation/Networking#User_Networking_.28SLIRP.29)).
 
 ### Generic preparations
 1. Make sure Ethernet interface is up and running:
@@ -123,7 +151,7 @@ Now when everything is built on host and ready for execution we need to start bu
    ```
    ssh-copy-id -i ~/.ssh/id_rsa.pub 10.42.0.100
    ```
-   where `10.42.0.100` is target's IP-address.
+   where `10.42.0.100` is target's IP-address. For QEMU use port `GUEST_SSH_PORT` and IP `127.0.0.1`.
 
 ### Mount host's filesystem on target
 
@@ -146,7 +174,7 @@ mkdir -p /__full_path_to_glibc_source__
    ```
    sshfs -o idmap=user,allow_other username@10.42.0.1:/__full_path_to_glibc_source__ /__full_path_to_glibc_source__
    ```
-Note `10.42.0.1` here is host's IP-address.
+Note `10.42.0.1` here is host's IP-address. For QEMU user network it will be 10.0.2.15.
 
 # Glibc test-suite execution
 As already mentioned the whole process is controlled from host. It's important to note that tests are being built right before execution.
