@@ -120,7 +120,7 @@ qemu-system-arc -cpu archs -display none -kernel "${BUILDROOT_TOP}/output/image/
 Where:
  * `BUILDROOT_TOP` - path to buildroot top directory.
  * `GUEST_SSH_PORT` - port to be used on host to connect to guest ssh. So QEMU guest can be reached via `ssh -p "$GUEST_SSH_PORT" 127.0.0.1`.
- * `--global cpu.freq_hz=50000000` -- needed for `haps_hs` config to have properly worked clock.
+ * `--global cpu.freq_hz=50000000` - needed for `haps_hs` config to have properly worked clock.
 
 If DHCP is configured on [Buildroot configuration](#buildroot-configuration) step host can be reached from guest via 10.0.2.15 (see [QEMU user network](https://wiki.qemu.org/Documentation/Networking#User_Networking_.28SLIRP.29)).
 
@@ -174,7 +174,7 @@ mkdir -p /__full_path_to_glibc_source__
    ```
    sshfs -o idmap=user,allow_other username@10.42.0.1:/__full_path_to_glibc_source__ /__full_path_to_glibc_source__
    ```
-Note `10.42.0.1` here is host's IP-address. For QEMU user network it will be 10.0.2.15.
+Note `10.42.0.1` here is host's IP-address. For QEMU user network it will be `10.0.2.15`.
 
 # Glibc test-suite execution
 As already mentioned the whole process is controlled from host. It's important to note that tests are being built right before execution.
