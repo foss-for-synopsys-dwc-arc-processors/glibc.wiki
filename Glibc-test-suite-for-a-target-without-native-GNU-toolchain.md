@@ -76,7 +76,7 @@ Additional configuration for QEMU:
  * Apply following kernel [patch](https://github.com/abrodkin/linux/commit/a5ecd5c3f644118e94e8dedd4d1ac337a5b3ddb5) to restrict instruction set.
 
 ## Glibc rebuild
-Even though that looks pretty strange but there's a need to rebuild Glibc from scratch after everything was already built by Buildroot. That's because Glibc's configuration scripts check availability of C++ compiler and if it is not found some tests later-on won't be built and run. And essentially at the time og initial Glibc compilation C++ compiler is not yet built even if it is "enabled" in Buildroot with mentioned above `BR2_INSTALL_LIBSTDCPP`.
+Even though that looks pretty strange but there's a need to rebuild Glibc from scratch after everything was already built by Buildroot. That's because Glibc's configuration scripts check availability of C++ compiler and if it is not found some tests later-on won't be built and run. And essentially at the time of initial Glibc compilation C++ compiler is not yet built even if it is "enabled" in Buildroot with mentioned above `BR2_INSTALL_LIBSTDCPP`.
 
 Anyways this is as simple as: `make glibc-dirclean && make`
 
