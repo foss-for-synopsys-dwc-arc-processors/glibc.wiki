@@ -116,7 +116,7 @@ If you want to use [QEMU](https://github.com/foss-for-synopsys-dwc-arc-processor
 ```
 qemu-system-arc -cpu archs -display none -kernel "${BUILDROOT_TOP}/output/image/vmlinux" \
                 -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:${GUEST_SSH_PORT}-:22" \
-                -device virtio-net-device,netdev=net0 --global cpu.freq_hz=50000000
+                -device virtio-net-device,netdev=net0 --global cpu.freq_hz=50000000 -nographic
 ```
 
 Where:
