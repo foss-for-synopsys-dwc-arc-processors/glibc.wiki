@@ -73,7 +73,9 @@ The following options are required:
  * `CONFIG_SWAP` - [Optional] required if SWAP partition will be used to extend available memory
 
 Additional configuration for QEMU:
- * Apply following kernel [patch](https://github.com/abrodkin/linux/commit/a5ecd5c3f644118e94e8dedd4d1ac337a5b3ddb5) to restrict instruction set.
+ * ~~Apply following kernel [patch](https://github.com/abrodkin/linux/commit/a5ecd5c3f644118e94e8dedd4d1ac337a5b3ddb5) to restrict instruction set.~~
+
+   `CONFIG_ARC_TUNE_MCPU="-mcpu=archs"` - Since [commit](https://github.com/torvalds/linux/commit/0bdd6e7428a2e8971d7c9b8e212056dd0e0001c9) it is possible to specify required mcpu with kernel configs in order to restrict instruction set
 
 ## Glibc rebuild
 Even though that looks pretty strange but there's a need to rebuild Glibc from scratch after everything was already built by Buildroot. That's because Glibc's configuration scripts check availability of C++ compiler and if it is not found some tests later-on won't be built and run. And essentially at the time of initial Glibc compilation C++ compiler is not yet built even if it is "enabled" in Buildroot with mentioned above `BR2_INSTALL_LIBSTDCPP`.
