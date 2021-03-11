@@ -67,8 +67,10 @@ If Linux kernel gets built by Buildroot it's possible to change kernel's configu
 make linux-menuconfig
 ```
 
-The following options are required:
+The following options should be set:
  * `CONFIG_NFS_FS` - Required to mount NFS share on target
+ * `CONFIG_NAMESPACES`, `CONFIG_UTS_NS`, `CONFIG_IPC_NS`, `CONFIG_USER_NS`, `CONFIG_PID_NS`, `CONFIG_NET_NS` - Required for tests which are executed in container
+ * `CONFIG_CGROUPS`, `CONFIG_MEMCG` - Recommended to be set with `CONFIG_USER_NS`
  * `CONFIG_FUSE_FS` - [Optional] required if host's file-system will be mounted via SSHFS
  * `CONFIG_SWAP` - [Optional] required if SWAP partition will be used to extend available memory
 
@@ -186,7 +188,8 @@ Note if Glibc was built as a part of Buildroot then we need to `cd` into `output
 
 Then start execution of entire test-suite:
 ```
-make test-wrapper='/__full_path_to_glibc_source__/scripts/cross-test-ssh.sh 10.42.0.100' xcheck
+make test-wrapper='/__full_path_to_glibc_source__/scripts/cross-test-ssh.sh 10.42.0.100' check ; \ # This target builds test env and runs main testpack
+make test-wrapper='/__full_path_to_glibc_source__/scripts/cross-test-ssh.sh 10.42.0.100' xcheck # This target runs extra tests
 ```
 
 To pass specific SSH port to `cross-test-ssh.sh` use `--ssh ${SSH_CMD}`. Where `SSH_CMD` should not contain spaces because it causes some tests to fail. Wrapper can be used to bypass this behavior, for example for port `5522`:
