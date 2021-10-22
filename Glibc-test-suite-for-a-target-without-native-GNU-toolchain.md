@@ -71,6 +71,7 @@ The following options should be set:
  * `CONFIG_NFS_FS` - Required to mount NFS share on target
  * `CONFIG_NAMESPACES`, `CONFIG_UTS_NS`, `CONFIG_IPC_NS`, `CONFIG_USER_NS`, `CONFIG_PID_NS`, `CONFIG_NET_NS` - Required for tests which are executed in container
  * `CONFIG_CGROUPS`, `CONFIG_MEMCG` - Recommended to be set with `CONFIG_USER_NS`
+ * `CONFIG_IPV6` - needed for some networking tests
  * `CONFIG_FUSE_FS` - [Optional] required if host's file-system will be mounted via SSHFS
  * `CONFIG_SWAP` - [Optional] required if SWAP partition will be used to extend available memory
 
