@@ -14,7 +14,8 @@ Table of Contents
          * [Mount host's filesystem on target](#mount-hosts-filesystem-on-target)
             * [Create mounting point](#create-mounting-point)
             * [Mount host's file-system](#mount-hosts-file-system)
-   * [Glibc test-suite execution](#glibc-test-suite-execution)
+   * [Glibc test-suite execution with QEMU system emulation](#glibc-test-suite-execution-with-qemu-system-emulation)
+   * [Glibc test-suite execution with QEMU user mode emulation](#glibc-test-suite-execution-with-qemu-user-mode-emulation)
    * [Useful tips](#useful-tips)
       * [On target](#on-target)
          * [Use Google DNS server on target](#use-google-dns-server-on-target)
@@ -181,7 +182,7 @@ mkdir -p /__full_path_to_glibc_source__
    ```
 Note `10.42.0.1` here is host's IP-address. For QEMU user network it will be `10.0.2.2`.
 
-# Glibc test-suite execution
+# Glibc test suite execution with QEMU system emulation
 As already mentioned the whole process is controlled from host. It's important to note that tests are being built right before execution.
 
 Before execution of tests we need to `cd` into `build` folder of `glibc`.
@@ -200,6 +201,40 @@ $ cat ssh-p5522
 
 exec ssh -p 5522 "$@"
 ```
+
+# Glibc test suite execution with QEMU user mode emulation
+QEMU allows to run executable compiled for one CPU on another CPU. You can run program compiled for ARCv2 CPU by following command:
+```
+qemu-arc -R 3G -L $ARC_SYSROOT_PATH -cpu archs arc-program-name
+```
+where ```ARC_SYSROOT_PATH``` is a path to the ARC target environment.
+
+To use QEMU user mode emulation in purpose of glibc testing we will utilize the [binfmt](https://docs.kernel.org/admin-guide/binfmt-misc.html) Linux kernel capability.
+The [arc-gnu-toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/arc-gnu-toolchain) repository contains ```scripts/qemu-binfmt-conf.sh``` script which register new binary types (arc64, arc32, arc) in ```binfmt_misc``` file-system interface. Run script and check new binfmt records:
+```
+sudo sh ./scripts/qemu-binfmt-conf.sh --qemu-suffix -load
+ls /proc/sys/fs/binfmt_misc
+cat /proc/sys/fs/binfmt_misc/qemu-arc
+
+enabled
+interpreter /usr/local/bin/qemu-arc-load
+flags:
+offset 0
+magic 7f454c460201010000000000000000000200fd00
+mask fffffffffffefe00fffffffffffffffffeffffff
+```
+As a result, every time you run a program compiled for ARCv2 CPU on your host Linux the /usr/local/bin/qemu-arc-load interpreter will be called. Now we have to prepare the ```qemu-arc-load``` wrapper to run QEMU user mode emulation. It will look like:
+```
+#!/bin/sh
+
+qemu-arc -R 3G -L $ARC_SYSROOT_PATH -cpu archs $@
+```
+where ```ARC_SYSROOT_PATH``` should point to the sysroot directory with ARC target components. Put the ```qemu-arc-load``` wrapper to the ```/usr/local/bin``` directory.
+Before execution of tests, we need to ```cd``` to glibc build folder, then it will be enough to print ```make check``` to run tests. Unfortunately, some tests may get stuck, or unexpected test timeout can occur, so it will be a good idea to use the ```timeout``` program as the test wrapper and set the ```TIMEOUTFACTOR``` environment variable: 
+```
+TIMEOUTFACTOR=10 make check test-wrapper='timeout -k 60 60'
+``` 
+Using QEMU user mode is another way to run glibc tests. It's less accurate and can cause more test failures than in system emulation mode. But this method is easy to use, and it is free from restrictions of full emulated ARC system.
 
 # Useful tips
 
