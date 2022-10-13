@@ -10,6 +10,7 @@ Table of Contents
       * [NFS server setup on host](#nfs-server-setup-on-host)
       * [Target board setup](#target-board-setup)
          * [QEMU configuration](#qemu-configuration)
+         * [QEMU configuration with TAP interface](#qemu-configuration-with-tap-interface)
          * [Generic preparations](#generic-preparations)
          * [Mount host's filesystem on target](#mount-hosts-filesystem-on-target)
             * [Create mounting point](#create-mounting-point)
@@ -130,6 +131,28 @@ Where:
 
 If DHCP is configured on [Buildroot configuration](#buildroot-configuration) step host can be reached from guest via 10.0.2.2 (see [QEMU user network](https://wiki.qemu.org/Documentation/Networking#User_Networking_.28SLIRP.29)).
 
+### QEMU configuration with TAP interface
+For some tests bidirectional ethernet interface is essential. Following steps will allow to run QEMU with the virtual TAP layer with the host:
+```
+# Create and setup interface
+sudo ip tuntap add tap1 mode tap
+sudo ip addr add 10.42.0.1/24 dev tap1
+sudo ip link set tap1 up
+```
+The ```tun``` kernel module should be loaded. 
+Then you can run QEMU with the tap1 interface, created on previous step:
+```
+qemu-system-arc -cpu archs -M virt -display none -kernel ${BUILDROOT_TOP}/output/image/vmlinux \
+                -netdev tap,id=net0,ifname=tap1,script=no,downscript=no \
+                -device virtio-net-device,netdev=net0 \
+                --global cpu.freq_hz=50000000 -nographic
+```
+If DHCP is configured on [Buildroot configuration](#buildroot-configuration) you can run DHCP server for tap1 interface or set IP address for your target manually:
+```
+ifconfig eth0 10.42.0.100
+ping 10.42.0.1
+```
+
 ### Generic preparations
 1. Make sure Ethernet interface is up and running:
    ```
@@ -232,7 +255,7 @@ qemu-arc -R 3G -L $ARC_SYSROOT_PATH -cpu archs $@
 where ```ARC_SYSROOT_PATH``` should point to the sysroot directory with ARC target components. Put the ```qemu-arc-load``` wrapper to the ```/usr/local/bin``` directory.
 Before execution of tests, we need to ```cd``` to glibc build folder, then it will be enough to print ```make check``` to run tests. Unfortunately, some tests may get stuck, or unexpected test timeout can occur, so it will be a good idea to use the ```timeout``` program as the test wrapper and set the ```TIMEOUTFACTOR``` environment variable: 
 ```
-TIMEOUTFACTOR=10 make check test-wrapper='timeout -k 60 60'
+TIMEOUTFACTOR=10 make check test-wrapper='timeout -k 15m 15m'
 ``` 
 Using QEMU user mode is another way to run glibc tests. It's less accurate and can cause more test failures than in system emulation mode. But this method is easy to use, and it is free from restrictions of full emulated ARC system.
 
